@@ -71,34 +71,46 @@ My current focus is on **warehouse management systems**, **offline-first mobile 
 
 <table>
   <tr>
-    <th align="left" width="110">Mobile</th>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flutter/flutter-original.svg" width="48" height="48" alt="Flutter" /><br /><sub><b>Flutter</b></sub></td>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dart/dart-original.svg" width="48" height="48" alt="Dart" /><br /><sub><b>Dart</b></sub></td>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" width="48" height="48" alt="React Native" /><br /><sub><b>React Native</b></sub></td>
+    <td width="100"><b>Mobile</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter" />
+      <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white" alt="Dart" />
+      <img src="https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React Native" />
+    </td>
   </tr>
   <tr>
-    <th align="left" width="110">Backend</th>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" width="48" height="48" alt="Laravel" /><br /><sub><b>Laravel</b></sub></td>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" width="48" height="48" alt="PHP" /><br /><sub><b>PHP</b></sub></td>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" width="48" height="48" alt="JavaScript" /><br /><sub><b>JavaScript</b></sub></td>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="48" height="48" alt="Python" /><br /><sub><b>Python</b></sub></td>
+    <td width="100"><b>Backend</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white" alt="Laravel" />
+      <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP" />
+      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+    </td>
   </tr>
   <tr>
-    <th align="left" width="110">Database</th>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="48" height="48" alt="MySQL" /><br /><sub><b>MySQL</b></sub></td>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" width="48" height="48" alt="SQLite" /><br /><sub><b>SQLite</b></sub></td>
+    <td width="100"><b>Database</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+      <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
+    </td>
   </tr>
   <tr>
-    <th align="left" width="110">IoT</th>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" width="48" height="48" alt="ESP32 / Arduino" /><br /><sub><b>ESP32 / Arduino</b></sub></td>
+    <td width="100"><b>IoT</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white" alt="ESP32" />
+      <img src="https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white" alt="Arduino" />
+    </td>
   </tr>
   <tr>
-    <th align="left" width="110">Tools</th>
-    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="48" height="48" alt="Git" /><br /><sub><b>Git</b></sub></td>
+    <td width="100"><b>Tools</b></td>
+    <td>
+      <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+      <img src="https://img.shields.io/badge/Draw.io-F08705?style=flat-square&logo=diagramsdotnet&logoColor=white" alt="Draw.io" />
+      <img src="https://img.shields.io/badge/SketchUp-005F9E?style=flat-square&logo=sketchup&logoColor=white" alt="SketchUp" />
+      <img src="https://img.shields.io/badge/MikroTik-293239?style=flat-square&logo=mikrotik&logoColor=white" alt="MikroTik" />
+    </td>
   </tr>
 </table>
-
-<sub>Also: Draw.io · SketchUp · MikroTik (MTCNA) · RESTful API</sub>
 
 ---
 
