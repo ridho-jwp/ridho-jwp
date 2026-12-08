@@ -1,7 +1,7 @@
-"""Generate an animated 'last 30 days' contribution graph with a snake.
+"""Generate a neon 'last 30 days' contribution graph (assets/activity.svg).
 
-Reads real data from the GitHub GraphQL API (needs GH_TOKEN) and writes
-assets/activity.svg. Run with --demo to use fake data for a local preview.
+Reads real data from the GitHub GraphQL API (needs GH_TOKEN).
+Run with --demo to preview with fake data.
 """
 import json, os, sys, random
 from datetime import date, datetime, timedelta, timezone
@@ -10,13 +10,13 @@ from urllib.request import Request, urlopen
 USER = os.environ.get("GH_USER", "ridho-jwp")
 OUT = os.environ.get("OUT", "assets/activity.svg")
 DAYS = 30
-
-LEVELS = ["#8b949e", "#3f5f7d", "#4f7aa1", "#5f95c4", "#79b2e6"]  # accent scale
-EMPTY_OPACITY = 0.22
-CELL, GAP = 18, 5
-PITCH = CELL + GAP
-PAD_X, PAD_TOP = 20, 54
 COLS, ROWS = 10, 3
+CELL, GAP = 20, 6
+PITCH = CELL + GAP
+PAD = 22
+BG = "#0d1117"
+# neon scale: empty -> cyan -> violet
+LEVELS = ["#1c2433", "#155e75", "#0891b2", "#22d3ee", "#c084fc"]
 
 
 def fetch_days():
@@ -50,65 +50,45 @@ def level(c, mx):
 def main():
     days = fetch_days()
     total = sum(c for _, c in days)
+    active = sum(1 for _, c in days if c > 0)
     mx = max([c for _, c in days] + [1])
-    cells = []  # (col,row,date,count)
-    for i, (d, c) in enumerate(days):
-        cells.append((i % COLS, i // COLS, d, c))
-    cols = COLS
 
-    grid_w = cols * PITCH - GAP
+    grid_w = COLS * PITCH - GAP
     grid_h = ROWS * PITCH - GAP
-    W = PAD_X * 2 + grid_w
-    H = PAD_TOP + grid_h + 44
-    ox = PAD_X
+    W = PAD * 2 + grid_w
+    top = 62
+    H = top + grid_h + 46
 
-    def pos(col, row):
-        return ox + col * PITCH, PAD_TOP + row * PITCH
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contributions in the last 30 days">']
+    o.append('''<defs>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>''')
+    o.append('<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}'
+             '.t{font-size:14px;font-weight:700;fill:url(#ttl)}.s{font-size:10.5px;fill:#8b98a9}'
+             '.c{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}'
+             '@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}'
+             '.p{animation:pulse 3.2s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.72}}</style>')
+    o.append(f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="14" fill="{BG}" stroke="url(#edge)" stroke-opacity=".55" stroke-width="1.2"/>')
+    o.append(f'<text class="t" x="{PAD}" y="28">Contributions · last 30 days</text>')
+    o.append(f'<text class="s" x="{PAD}" y="45">{total} contributions · {active} active days</text>')
 
-    order = []
-    for r in range(ROWS):
-        row_cells = sorted([c for c in cells if c[1] == r], key=lambda x: x[0], reverse=(r % 2 == 1))
-        order += row_cells
-    N = len(order)
-    DUR = max(14, N * 0.42)
-
-    path_pts = [(pos(c[0], c[1])[0] + CELL / 2, pos(c[0], c[1])[1] + CELL / 2) for c in order]
-    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in path_pts)
-
-    eaten_at = {(c[0], c[1]): (i + 0.5) / N for i, c in enumerate(order)}
-
-    o = []
-    o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contributions in the last 30 days">')
-    o.append('<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}'
-             '.t{font-size:13px;font-weight:600;fill:#5b7c99}.s{font-size:10px}'
-             '.cell{animation:in .6s ease-out both}@keyframes in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}'
-             '.cell{transform-box:fill-box;transform-origin:center}'
-             '.l0{fill:#8b949e}.l1{fill:#3f5f7d}.l2{fill:#4f7aa1}.l3{fill:#5f95c4}.l4{fill:#79b2e6}'
-             '@media (prefers-color-scheme:light){.l1{fill:#b6d0ea}.l2{fill:#86b2dc}.l3{fill:#4f89c4}.l4{fill:#2a5f9e}}'
-             '</style>')
-    o.append(f'<text class="t" x="{PAD_X}" y="22">Contributions · last 30 days</text>')
-    o.append(f'<text class="s" x="{PAD_X}" y="38">{total} contributions · {days[0][0].strftime("%d %b")} – {days[-1][0].strftime("%d %b %Y")}</text>')
-
-    for i, (col, row, d, c) in enumerate(order):
-        x, y = pos(col, row)
+    for i, (d, c) in enumerate(days):
+        col, row = i % COLS, i // COLS
+        x, y = PAD + col * PITCH, top + row * PITCH
         lv = level(c, mx)
-        fill = LEVELS[lv]
-        op = EMPTY_OPACITY if lv == 0 else 1
-        delay = f"{i * 0.03:.2f}s"
-        if lv > 0:
-            t = eaten_at[(col, row)]
-            o.append(f'<rect class="cell l{lv}" style="animation-delay:{delay}" x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="4"><title>{c} on {d}</title>'
-                     f'</rect>')
-        else:
-            o.append(f'<rect class="cell l0" style="animation-delay:{delay}" x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="4" opacity="{op}"><title>0 on {d}</title></rect>')
+        extra = ' filter="url(#glow)"' if lv >= 3 else ""
+        pulse = " p" if lv >= 3 else ""
+        style = f"animation-delay:{i*0.035:.2f}s"
+        o.append(f'<rect class="c{pulse}" style="{style}" x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="5" fill="{LEVELS[lv]}"{extra}><title>{c} contributions on {d.strftime("%d %b %Y")}</title></rect>')
 
-    # legend
-    ly = PAD_TOP + grid_h + 14
-    lx = W - PAD_X - 5 * 15 - 58
+    ly = top + grid_h + 18
+    lx = W - PAD - 5 * 16 - 62
     o.append(f'<text class="s" x="{lx}" y="{ly+9}">Less</text>')
     for i, colr in enumerate(LEVELS):
-        o.append(f'<rect class="l{i}" x="{lx+28+i*15}" y="{ly}" width="11" height="11" rx="3" opacity="{EMPTY_OPACITY if i==0 else 1}"/>')
-    o.append(f'<text class="s" x="{lx+28+5*15+3}" y="{ly+9}">More</text>')
+        o.append(f'<rect x="{lx+30+i*16}" y="{ly}" width="11" height="11" rx="3" fill="{colr}"/>')
+    o.append(f'<text class="s" x="{lx+30+5*16+3}" y="{ly+9}">More</text>')
     o.append('</svg>')
 
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
