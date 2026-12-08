@@ -13,9 +13,9 @@ DAYS = 30
 
 LEVELS = ["#8b949e", "#3f5f7d", "#4f7aa1", "#5f95c4", "#79b2e6"]  # accent scale
 EMPTY_OPACITY = 0.22
-CELL, GAP = 34, 8
+CELL, GAP = 18, 5
 PITCH = CELL + GAP
-PAD_X, PAD_TOP = 32, 78
+PAD_X, PAD_TOP = 20, 54
 COLS, ROWS = 10, 3
 
 
@@ -59,7 +59,7 @@ def main():
     grid_w = cols * PITCH - GAP
     grid_h = ROWS * PITCH - GAP
     W = PAD_X * 2 + grid_w
-    H = PAD_TOP + grid_h + 62
+    H = PAD_TOP + grid_h + 44
     ox = PAD_X
 
     def pos(col, row):
@@ -80,14 +80,14 @@ def main():
     o = []
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Contributions in the last 30 days">')
     o.append('<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#8b949e}'
-             '.t{font-size:15px;font-weight:600;fill:#5b7c99}.s{font-size:12px}'
+             '.t{font-size:13px;font-weight:600;fill:#5b7c99}.s{font-size:10px}'
              '.cell{animation:in .6s ease-out both}@keyframes in{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}'
              '.cell{transform-box:fill-box;transform-origin:center}'
              '.l0{fill:#8b949e}.l1{fill:#3f5f7d}.l2{fill:#4f7aa1}.l3{fill:#5f95c4}.l4{fill:#79b2e6}'
              '@media (prefers-color-scheme:light){.l1{fill:#b6d0ea}.l2{fill:#86b2dc}.l3{fill:#4f89c4}.l4{fill:#2a5f9e}}'
              '</style>')
-    o.append(f'<text class="t" x="{PAD_X}" y="32">Contributions · last 30 days</text>')
-    o.append(f'<text class="s" x="{PAD_X}" y="52">{total} contributions · {days[0][0].strftime("%d %b")} – {days[-1][0].strftime("%d %b %Y")}</text>')
+    o.append(f'<text class="t" x="{PAD_X}" y="22">Contributions · last 30 days</text>')
+    o.append(f'<text class="s" x="{PAD_X}" y="38">{total} contributions · {days[0][0].strftime("%d %b")} – {days[-1][0].strftime("%d %b %Y")}</text>')
 
     for i, (col, row, d, c) in enumerate(order):
         x, y = pos(col, row)
@@ -97,28 +97,18 @@ def main():
         delay = f"{i * 0.03:.2f}s"
         if lv > 0:
             t = eaten_at[(col, row)]
-            o.append(f'<rect class="cell l{lv}" style="animation-delay:{delay}" x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="7"><title>{c} on {d}</title>'
-                     f'<animate attributeName="opacity" dur="{DUR:.1f}s" repeatCount="indefinite" keyTimes="0;{t:.3f};{min(t+.001,.97):.3f};0.97;1" values="1;1;0.18;0.18;1"/></rect>')
+            o.append(f'<rect class="cell l{lv}" style="animation-delay:{delay}" x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="4"><title>{c} on {d}</title>'
+                     f'</rect>')
         else:
-            o.append(f'<rect class="cell l0" style="animation-delay:{delay}" x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="7" opacity="{op}"><title>0 on {d}</title></rect>')
-
-    # snake: head + trailing body segments
-    segs = 7
-    for k in range(segs - 1, -1, -1):
-        size = CELL - 4 - k * 1.2
-        fill = "#dbe9f6" if k == 0 else "#b7d0e8"
-        opac = 1 if k == 0 else max(.35, 1 - k * .11)
-        off = k * (DUR / N) * 1.1
-        o.append(f'<rect width="{size:.1f}" height="{size:.1f}" x="{-size/2:.1f}" y="{-size/2:.1f}" rx="{size/2.6:.1f}" fill="{fill}" stroke="#3d5f80" stroke-width="1.5" opacity="{opac:.2f}">'
-                 f'<animateMotion dur="{DUR:.1f}s" repeatCount="indefinite" begin="{off:.2f}s" path="{path}" calcMode="linear"/></rect>')
+            o.append(f'<rect class="cell l0" style="animation-delay:{delay}" x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="4" opacity="{op}"><title>0 on {d}</title></rect>')
 
     # legend
-    ly = PAD_TOP + grid_h + 28
-    lx = W - PAD_X - 5 * 20 - 66
-    o.append(f'<text class="s" x="{lx}" y="{ly+10}">Less</text>')
+    ly = PAD_TOP + grid_h + 14
+    lx = W - PAD_X - 5 * 15 - 58
+    o.append(f'<text class="s" x="{lx}" y="{ly+9}">Less</text>')
     for i, colr in enumerate(LEVELS):
-        o.append(f'<rect class="l{i}" x="{lx+34+i*20}" y="{ly}" width="14" height="14" rx="4" opacity="{EMPTY_OPACITY if i==0 else 1}"/>')
-    o.append(f'<text class="s" x="{lx+34+5*20+4}" y="{ly+10}">More</text>')
+        o.append(f'<rect class="l{i}" x="{lx+28+i*15}" y="{ly}" width="11" height="11" rx="3" opacity="{EMPTY_OPACITY if i==0 else 1}"/>')
+    o.append(f'<text class="s" x="{lx+28+5*15+3}" y="{ly+9}">More</text>')
     o.append('</svg>')
 
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
