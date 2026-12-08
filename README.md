@@ -28,35 +28,77 @@ My current focus is on **warehouse management systems**, **offline-first mobile 
 
 ## Featured Projects
 
-| Project | What it does | Stack |
-| :-- | :-- | :-- |
-| **[Warehouse Operations System](#)** | Web platform for packing lists, sticker and weight verification, coil scanning, stock updates, and analytics dashboards with Excel/PDF export. | Laravel, MySQL |
-| **[Vendor Logistics Portal](#)** | Delivery-receipt recording with multi-role access, photo proof upload, activity logs, and summary charts. | Laravel, MySQL |
-| **[Offline-First POS](#)** | Point-of-sale mobile apps that work without internet and sync data when connection is available. | Flutter, Dart, SQLite |
-| **[T-Farm IoT](#)** | Smart farming system with ESP32 sensors and actuators, plus a real-time monitoring dashboard. | Laravel, ESP32 |
-| **[Mooz Order](#)** | Food ordering platform with admin dashboard for orders, inventory, and transactions. | Laravel, React Native |
+<table>
+  <thead>
+    <tr>
+      <th align="left" width="220">Project</th>
+      <th align="left">Description</th>
+      <th align="left" width="200">Stack</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td valign="top"><b><a href="#">Warehouse Operations System</a></b></td>
+      <td valign="top">Packing lists, sticker and weight verification, coil scanning, stock updates, and analytics dashboards with Excel/PDF export.</td>
+      <td valign="top"><code>Laravel</code> <code>MySQL</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><b><a href="#">Vendor Logistics Portal</a></b></td>
+      <td valign="top">Delivery-receipt recording with multi-role access, photo proof upload, activity logs, and summary charts.</td>
+      <td valign="top"><code>Laravel</code> <code>MySQL</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><b><a href="#">Offline-First POS</a></b></td>
+      <td valign="top">Point-of-sale mobile apps that work without internet and sync data when a connection is available.</td>
+      <td valign="top"><code>Flutter</code> <code>Dart</code> <code>SQLite</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><b><a href="#">T-Farm IoT</a></b></td>
+      <td valign="top">Smart farming system with ESP32 sensors and actuators, plus a real-time monitoring dashboard.</td>
+      <td valign="top"><code>Laravel</code> <code>ESP32</code></td>
+    </tr>
+    <tr>
+      <td valign="top"><b><a href="#">Mooz Order</a></b></td>
+      <td valign="top">Food ordering platform with an admin dashboard for orders, inventory, and transactions.</td>
+      <td valign="top"><code>Laravel</code> <code>React Native</code></td>
+    </tr>
+  </tbody>
+</table>
 
 ---
 
 ## Tech Stack
 
-| | |
-| :-- | :-- |
-| **Mobile** | Flutter · Dart · React Native |
-| **Backend** | Laravel · PHP · RESTful API |
-| **Database** | MySQL · SQLite |
-| **IoT & Network** | ESP32 · Sensors & Actuators · MikroTik (MTCNA) |
-| **Tools** | Git · GitHub · Draw.io · SketchUp |
+<table>
+  <tr>
+    <th align="left" width="110">Mobile</th>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flutter/flutter-original.svg" width="48" height="48" alt="Flutter" /><br /><sub><b>Flutter</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dart/dart-original.svg" width="48" height="48" alt="Dart" /><br /><sub><b>Dart</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" width="48" height="48" alt="React Native" /><br /><sub><b>React Native</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="110">Backend</th>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" width="48" height="48" alt="Laravel" /><br /><sub><b>Laravel</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" width="48" height="48" alt="PHP" /><br /><sub><b>PHP</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" width="48" height="48" alt="JavaScript" /><br /><sub><b>JavaScript</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" width="48" height="48" alt="Python" /><br /><sub><b>Python</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="110">Database</th>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" width="48" height="48" alt="MySQL" /><br /><sub><b>MySQL</b></sub></td>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" width="48" height="48" alt="SQLite" /><br /><sub><b>SQLite</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="110">IoT</th>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/arduino/arduino-original.svg" width="48" height="48" alt="ESP32 / Arduino" /><br /><sub><b>ESP32 / Arduino</b></sub></td>
+  </tr>
+  <tr>
+    <th align="left" width="110">Tools</th>
+    <td align="center" width="110"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" width="48" height="48" alt="Git" /><br /><sub><b>Git</b></sub></td>
+  </tr>
+</table>
 
-<p>
-  <img src="https://img.shields.io/badge/Flutter-3d5266?style=flat-square" alt="Flutter" />
-  <img src="https://img.shields.io/badge/Dart-3d5266?style=flat-square" alt="Dart" />
-  <img src="https://img.shields.io/badge/Laravel-3d5266?style=flat-square" alt="Laravel" />
-  <img src="https://img.shields.io/badge/PHP-3d5266?style=flat-square" alt="PHP" />
-  <img src="https://img.shields.io/badge/MySQL-3d5266?style=flat-square" alt="MySQL" />
-  <img src="https://img.shields.io/badge/SQLite-3d5266?style=flat-square" alt="SQLite" />
-  <img src="https://img.shields.io/badge/ESP32-3d5266?style=flat-square" alt="ESP32" />
-</p>
+<sub>Also: Draw.io · SketchUp · MikroTik (MTCNA) · RESTful API</sub>
 
 ---
 
@@ -68,12 +110,13 @@ My current focus is on **warehouse management systems**, **offline-first mobile 
 
 ---
 
-## GitHub Stats
+## Activity
 
 <div align="center">
-  <img height="150" src="https://github-readme-stats.vercel.app/api?username=ridho-jwp&show_icons=true&hide_border=true&hide_rank=true&bg_color=00000000&title_color=5b7c99&text_color=768390&icon_color=5b7c99" alt="GitHub Stats" />
-  <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ridho-jwp&layout=compact&hide_border=true&bg_color=00000000&title_color=5b7c99&text_color=768390" alt="Top Languages" />
+  <img src="https://raw.githubusercontent.com/ridho-jwp/ridho-jwp/main/assets/activity.svg" alt="Contributions in the last 30 days" />
 </div>
+
+---
 
 <div align="center">
 
